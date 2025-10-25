@@ -1,0 +1,34 @@
+{
+  "annotations": { "list": [] },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Demo request rate (per /work)",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "rate(demo_requests_total{endpoint=\"/work\"}[1m])",
+          "refId": "A"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "type": "graph",
+      "title": "Demo request latency (summary)",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(demo_request_latency_seconds_bucket[2m])) by (le))",
+          "refId": "A"
+        }
+      ],
+      "id": 2
+    }
+  ],
+  "schemaVersion": 27,
+  "title": "Demo App Monitoring",
+  "version": 1,
+  "uid": "demo-app-dashboard"
+}
+
